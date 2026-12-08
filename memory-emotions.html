@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbf7f2">
+<title>Memory des émotions | Language Corner</title>
+<style>
+:root{--cream:#fbf7f2;--sage:#a9b8a5;--sd:#71816d;--sp:#edf2eb;--pink:#e8c9cc;--pp:#f8e9e8;--terra:#a16c58;--ink:#464945;--muted:#777b76;--line:#e8e0d9;--green:#34734c}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.55 "Avenir Next",Avenir,"Trebuchet MS",Arial,sans-serif;background:radial-gradient(circle at 8% 8%,rgba(232,201,204,.36),transparent 25%),radial-gradient(circle at 92% 10%,rgba(169,184,165,.34),transparent 25%),var(--cream)}
+a{color:inherit;text-decoration:none}.wrap{width:min(1060px,93%);margin:auto}header{padding:22px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font-weight:700;font-size:15px}.back{padding:9px 16px;border:1px solid var(--line);border-radius:24px;background:white;color:var(--muted);font-size:13px;font-weight:700}
+.hero{text-align:center;padding:30px 14px 24px}.tag{display:inline-block;padding:8px 16px;border-radius:999px;background:#f1e3dc;color:#9b6957;font-size:12px;letter-spacing:.08em;font-weight:800;text-transform:uppercase}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.15}.hero h1{font-size:clamp(36px,6vw,54px);margin:14px 0 8px}.hero p{margin:0 auto;color:var(--muted);max-width:720px}
+.panel{margin:10px auto 26px;padding:clamp(16px,3vw,26px);background:#ffffffd9;border:1px solid var(--line);border-radius:26px;box-shadow:0 12px 32px rgba(65,55,48,.06)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.stats{display:flex;gap:18px;color:var(--muted);font-size:14px;font-weight:700}.stats strong{color:var(--ink)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 15px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--sd);font:700 13px "Avenir Next",Avenir,Arial,sans-serif;cursor:pointer}.btn:hover{background:var(--sp)}button:focus-visible{outline:4px solid #d6aa59;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.memory-card{position:relative;display:grid;place-items:center;aspect-ratio:1/1;min-height:126px;padding:10px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#edf2eb,#f8e9e8);color:var(--ink);cursor:pointer;box-shadow:0 7px 18px rgba(65,55,48,.055);transition:transform .15s,background .2s,box-shadow .2s}
+.memory-card:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 24px rgba(65,55,48,.09)}
+.memory-card:disabled{cursor:default}
+.card-back{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%;border-radius:14px;background:rgba(255,255,255,.55)}
+.brandmark{display:grid;grid-template-columns:repeat(2,10px);gap:4px;transform:rotate(45deg)}.brandmark i{width:10px;height:10px;border-radius:3px;background:var(--sd)}.brandmark i:nth-child(2){background:#cf9d91}.brandmark i:nth-child(3){background:#d8b8b8}.brandmark i:nth-child(4){background:#a9b8a5}
+.question-mark{font:500 27px Georgia,serif;color:var(--sd)}
+.card-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;border-radius:14px;background:#fffdf9;padding:8px}
+.hidden{display:none!important}
+.illustration{display:block;width:100%;max-width:128px;height:auto;max-height:100px}
+.word{font:500 clamp(15px,1.8vw,20px)/1.2 Georgia,serif;text-align:center;overflow-wrap:anywhere}
+.memory-card.matched{background:linear-gradient(145deg,#e7f2e9,#eef2eb);border-color:#9bb8a1;box-shadow:inset 0 0 0 2px #c4d7c7}
+.memory-card.matched .card-content{background:#f5fbf5}
+.status{text-align:center;min-height:28px;margin:14px 0 0;color:var(--muted);font-size:14px;font-weight:700}
+footer{padding:14px 10px 28px;text-align:center;color:#888c87;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.memory-card{min-height:95px;border-radius:16px;padding:7px}.illustration{max-height:76px}.word{font-size:15px}.stats{gap:10px;font-size:12px}}
+@media(max-width:470px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.memory-card{min-height:122px}.illustration{max-height:96px}.word{font-size:18px}.toolbar{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.memory-card{transition:none}}
+</style></head>
+<body>
+<header><div class="wrap top"><a class="brand" href="../index.html">Language Corner | Le coin des langues</a><a class="back" href="les-emotions.html">← Les émotions</a></div></header>
+<main class="wrap">
+<section class="hero"><span class="tag">Français · Vocabulaire</span><h1>Memory des émotions</h1><p>Retourne deux cartes : associe chaque illustration au mot français correspondant.</p></section>
+<section class="panel" aria-label="Jeu Memory">
+<div class="toolbar"><div class="stats"><span>Essais : <strong id="moves">0</strong></span><span>Paires trouvées : <strong id="pairs">0</strong> / 8</span></div><button class="btn" id="restart">↻ Recommencer</button></div>
+<div class="grid" id="grid" aria-label="Cartes du Memory"></div><p class="status" id="status" role="status" aria-live="polite">Trouve les 8 paires image–mot.</p>
+</section>
+</main>
+<footer>Language Corner | Le coin des langues</footer>
+<script>
+(function(){
+"use strict";
+var pairs=[
+{id:"panique",word:"la panique",art:'<svg class="illustration" viewBox="0 0 180 130" role="img" aria-label="Personne paniquée, les mains sur les joues"><rect x="7" y="7" width="166" height="116" rx="24" fill="#f3e5e1"/><path d="M56 113c3-20 15-30 34-30s32 10 35 30" fill="#71816d"/><circle cx="90" cy="56" r="34" fill="#f1c8a9"/><path d="M58 48c1-26 19-38 34-38 20 0 33 14 33 35-12-9-24-13-38-11-8 1-17 6-29 14Z" fill="#5a4944"/><circle cx="78" cy="55" r="5" fill="#fff"/><circle cx="102" cy="55" r="5" fill="#fff"/><circle cx="78" cy="55" r="2.7" fill="#464945"/><circle cx="102" cy="55" r="2.7" fill="#464945"/><ellipse cx="90" cy="73" rx="7" ry="10" fill="#a16c58"/><path d="M32 73c-7 6-8 20-2 28l10 7c7-8 8-20 2-29ZM148 73c7 6 8 20 2 28l-10 7c-7-8-8-20-2-29Z" fill="#f1c8a9"/></svg>'},
+{id:"inconsolable",word:"être inconsolable",art:'<svg class="illustration" viewBox="0 0 180 130" role="img" aria-label="Une personne triste consolée par une amie"><rect x="7" y="7" width="166" height="116" rx="24" fill="#eaf0ea"/><path d="M33 115c2-19 13-29 29-29s26 10 28 29" fill="#c68e88"/><path d="M94 115c2-19 13-29 29-29s25 10 27 29" fill="#71816d"/><circle cx="62" cy="56" r="25" fill="#f1c8a9"/><circle cx="122" cy="56" r="25" fill="#e6bb99"/><path d="M40 48c2-20 15-29 26-29 14 0 23 10 25 27-16-8-34-8-51 2Z" fill="#5b4842"/><path d="M100 48c2-20 15-29 26-29 14 0 23 10 25 27-16-8-34-8-51 2Z" fill="#665149"/><path d="M52 59q5 4 10 0M66 59q5 4 10 0M54 72q8-8 16 0" fill="none" stroke="#51433f" stroke-width="2.5" stroke-linecap="round"/><path d="M111 57q4-5 8 0M126 57q4-5 8 0M114 72q8 6 16 0" fill="none" stroke="#51433f" stroke-width="2.5" stroke-linecap="round"/><path d="M83 83q18-20 34-4" fill="none" stroke="#e0b547" stroke-width="5" stroke-linecap="round"/></svg>'},
+{id:"larmes",word:"être en larmes",art:'<svg class="illustration" viewBox="0 0 180 130" role="img" aria-label="Visage avec des larmes"><rect x="7" y="7" width="166" height="116" rx="24" fill="#e9eef4"/><circle cx="90" cy="62" r="39" fill="#f1c8a9"/><path d="M52 52c0-25 16-39 38-39 21 0 36 14 38 38-13-9-24-12-39-10-12 1-24 5-37 11Z" fill="#5a4944"/><path d="M72 57q5 4 10 0M98 57q5 4 10 0" fill="none" stroke="#464945" stroke-width="2.5" stroke-linecap="round"/><path d="M75 66c-5 9-6 15-1 18 5 1 8-5 6-12M104 66c-5 9-6 15-1 18 5 1 8-5 6-12" fill="#65a8d1"/><path d="M82 88q8-8 16 0" fill="none" stroke="#885d58" stroke-width="3" stroke-linecap="round"/></svg>'},
+{id:"embete",word:"être embêté",art:'<svg class="illustration" viewBox="0 0 180 130" role="img" aria-label="Personne contrariée et gênée"><rect x="7" y="7" width="166" height="116" rx="24" fill="#f6eee1"/><path d="M47 115c3-19 16-29 43-29 26 0 39 10 43 29" fill="#87977f"/><circle cx="90" cy="58" r="34" fill="#efc7a6"/><path d="M56 49c2-24 17-37 36-37 18 0 34 14 34 36-12-10-23-14-36-13-13 1-23 6-34 14Z" fill="#584740"/><path d="m72 54 11 4M108 54l-11 4" stroke="#464945" stroke-width="3" stroke-linecap="round"/><circle cx="78" cy="61" r="2" fill="#464945"/><circle cx="102" cy="61" r="2" fill="#464945"/><path d="M81 78q9-7 18 0" fill="none" stroke="#885d58" stroke-width="3" stroke-linecap="round"/><path d="M133 27l8 13h-16Z" fill="#e0b547"/><path d="M134 32v4M134 38v1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'},
+{id:"sanglots",word:"être en sanglots",art:'<svg class="illustration" viewBox="0 0 180 130" role="img" aria-label="Personne qui sanglote avec les épaules secouées"><rect x="7" y="7" width="166" height="116" rx="24" fill="#e8eef4"/><path d="M44 115q-7-23 8-31l15-7h46l17 8q14 10 6 30" fill="#8a9bb5"/><circle cx="90" cy="54" r="32" fill="#f1c8a9"/><path d="M59 46c1-22 14-34 31-34 18 0 31 13 32 34-12-10-21-13-32-12-12 1-21 5-31 12Z" fill="#544541"/><path d="M71 52q6 8 12 0M97 52q6 8 12 0" fill="none" stroke="#464945" stroke-width="3" stroke-linecap="round"/><path d="M73 61c-4 9-5 15 0 17 5 1 8-5 6-12M102 61c-4 9-5 15 0 17 5 1 8-5 6-12" fill="#65a8d1"/><path d="M82 84q8-5 16 0" fill="none" stroke="#885d58" stroke-width="3" stroke-linecap="round"/><path d="m36 73-8 6 8 5-7 6M144 73l8 6-8 5 7 6" fill="none" stroke="#71816d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+{id:"rire",word:"rire",art:'<svg class="illustration" viewBox="0 0 180 130" role="img" aria-label="Personne qui rit"><rect x="7" y="7" width="166" height="116" rx="24" fill="#f6efd9"/><path d="M48 115c3-20 16-30 42-30s39 10 42 30" fill="#d5aa62"/><circle cx="90" cy="58" r="35" fill="#f1c8a9"/><path d="M55 48c1-24 17-37 36-37 20 0 34 14 35 36-13-10-24-13-38-12-12 1-23 6-33 13Z" fill="#5a4944"/><path d="M69 56q8-9 16 0M96 56q8-9 16 0" fill="none" stroke="#464945" stroke-width="3" stroke-linecap="round"/><path d="M74 69q16 27 32 0Z" fill="#a8584f"/><path d="M61 69l-8-4M119 69l8-4" stroke="#d28070" stroke-width="3" stroke-linecap="round"/><path d="M70 24 61 15M110 22l9-10" stroke="#e0b547" stroke-width="3" stroke-linecap="round"/></svg>'},
+{id:"triste",word:"être triste",art:'<svg class="illustration" viewBox="0 0 180 130" role="img" aria-label="Personne triste, la tête baissée"><rect x="7" y="7" width="166" height="116" rx="24" fill="#e9edf3"/><path d="M48 115c3-20 17-30 42-30s39 10 42 30" fill="#7989a2"/><circle cx="90" cy="59" r="35" fill="#f1c8a9"/><path d="M55 47c1-24 17-37 36-37 20 0 34 14 35 36-13-10-24-13-38-12-12 1-23 6-33 13Z" fill="#544541"/><path d="m71 57 10 3M109 57l-10 3" stroke="#464945" stroke-width="2.5" stroke-linecap="round"/><path d="M80 80q10-11 20 0" fill="none" stroke="#885d58" stroke-width="3" stroke-linecap="round"/><path d="M69 90q21 13 42 0" fill="none" stroke="#71816d" stroke-width="2" stroke-linecap="round"/></svg>'},
+{id:"assez",word:"en avoir assez",art:'<svg class="illustration" viewBox="0 0 180 130" role="img" aria-label="Personne exaspérée, les bras croisés"><rect x="7" y="7" width="166" height="116" rx="24" fill="#f3e7e4"/><path d="M48 116c3-21 17-31 42-31s39 10 42 31" fill="#a67980"/><circle cx="90" cy="55" r="34" fill="#f1c8a9"/><path d="M56 45c1-23 16-36 35-36 20 0 34 14 35 35-13-9-24-13-38-12-12 1-22 5-32 13Z" fill="#584740"/><path d="m70 55 12 3M110 55l-12 3" stroke="#464945" stroke-width="3" stroke-linecap="round"/><path d="M82 76q8-8 16 0" fill="none" stroke="#885d58" stroke-width="3" stroke-linecap="round"/><path d="M57 100q18-16 33-1l-9 13H52ZM123 100q-18-16-33-1l9 13h29Z" fill="#d5aa9a"/><path d="M139 25c-8 0-12 5-12 10 0 6 6 9 12 9s12-3 12-9c0-5-4-10-12-10Zm0 4v7m0 4v1" fill="none" stroke="#a16c58" stroke-width="2.5" stroke-linecap="round"/></svg>'}
+];
+var grid=document.getElementById("grid"),moves=0,matched=0,first=null,lock=false,timer=null;
+function shuffle(list){for(var i=list.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=list[i];list[i]=list[j];list[j]=t}return list}
+function setup(){
+ if(timer)clearTimeout(timer);moves=0;matched=0;first=null;lock=false;
+ var cards=[];pairs.forEach(function(p){cards.push({id:p.id,kind:"image",content:p.art,alt:p.word+" : illustration"});cards.push({id:p.id,kind:"word",content:'<span class="word">'+p.word+'</span>',alt:"Mot : "+p.word})});
+ shuffle(cards);grid.innerHTML=cards.map(function(c,i){return '<button class="memory-card" type="button" data-i="'+i+'" data-id="'+c.id+'" data-kind="'+c.kind+'" aria-label="Carte '+(i+1)+' cachée"><span class="card-back" aria-hidden="true"><span class="brandmark"><i></i><i></i><i></i><i></i></span><span class="question-mark">?</span></span><span class="card-content hidden">'+c.content+'</span></button>'}).join("");
+ document.getElementById("moves").textContent="0";document.getElementById("pairs").textContent="0";document.getElementById("status").textContent="Trouve les 8 paires image–mot.";
+ grid.querySelectorAll(".memory-card").forEach(function(btn){btn.addEventListener("click",reveal)})
+}
+function reveal(e){
+ var btn=e.currentTarget;if(lock||btn.classList.contains("revealed")||btn.classList.contains("matched"))return;
+ btn.classList.add("revealed");btn.querySelector(".card-back").classList.add("hidden");btn.querySelector(".card-content").classList.remove("hidden");btn.setAttribute("aria-label",btn.dataset.kind==="image"?"Illustration de "+btn.dataset.id:"Mot français : "+btn.querySelector(".word").textContent);
+ if(!first){first=btn;return}
+ moves++;document.getElementById("moves").textContent=String(moves);
+ var same=first.dataset.id===btn.dataset.id&&first.dataset.kind!==btn.dataset.kind;
+ if(same){first.classList.add("matched");btn.classList.add("matched");first.disabled=true;btn.disabled=true;first=null;matched++;document.getElementById("pairs").textContent=String(matched);if(matched===pairs.length)document.getElementById("status").textContent="Bravo ! Tu as retrouvé les 8 paires en "+moves+" essais.";else document.getElementById("status").textContent="Paire trouvée ! Continue.";return}
+ lock=true;document.getElementById("status").textContent="Ce n’est pas une paire. Essaie encore.";timer=setTimeout(function(){[first,btn].forEach(function(x){x.classList.remove("revealed");x.querySelector(".card-back").classList.remove("hidden");x.querySelector(".card-content").classList.add("hidden");x.setAttribute("aria-label","Carte cachée")});first=null;lock=false;},950)
+}
+document.getElementById("restart").addEventListener("click",setup);setup();
+})();
+</script></body></html>
