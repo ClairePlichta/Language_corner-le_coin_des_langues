@@ -36,8 +36,15 @@ header{padding:25px 0 0}
 .prompt{margin-top:22px;padding:20px 22px;border-radius:20px;background:#F7F0E9;border-left:5px solid var(--terracotta)}
 .prompt strong{display:block;margin-bottom:7px}
 .prompt p{margin:0;color:var(--muted);line-height:1.65}
+.quiz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0 0}
+.quiz-card{display:block;padding:25px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#EAF0EA,#F8E9E8);box-shadow:0 9px 28px rgba(65,55,48,.055);text-decoration:none;transition:.18s}
+.quiz-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(65,55,48,.1)}
+.quiz-card small{display:block;margin-bottom:8px;color:#9B6957;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.quiz-card h4{margin:0 0 8px;font:500 24px Georgia,serif}
+.quiz-card p{margin:0 0 16px;color:var(--muted);line-height:1.55}
+.quiz-link{display:inline-block;padding:9px 16px;border-radius:22px;background:var(--sage-dark);color:white;font-weight:700;font-size:13px}
 footer{border-top:1px solid var(--line);padding:28px 0 35px;text-align:center;color:#888C87;font-size:13px}
-@media(max-width:680px){.book-panel{grid-template-columns:1fr}.cover{width:min(70%,245px)}.book-copy{text-align:center}.back{font-size:12px}.brand h1{font-size:20px}}
+@media(max-width:680px){.book-panel{grid-template-columns:1fr}.cover{width:min(70%,245px)}.book-copy{text-align:center}.back{font-size:12px}.brand h1{font-size:20px}.quiz-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -73,6 +80,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 35px;text-align:center;co
 <div class="prompt">
 <strong>Before reading</strong>
 <p>Who do you think the main character is? What might happen in this story? Share one idea with a partner.</p>
+</div>
+</section>
+<section class="discover" aria-labelledby="quiz-title">
+<h3 id="quiz-title">I practise · Reading quizzes</h3>
+<p>Read the chapters, then complete the matching quiz.</p>
+<div class="quiz-grid">
+<a class="quiz-card" href="wonder-reading-quiz.html"><small>Quiz 1 · The beginning</small><h4>The beginning</h4><p>Check your understanding of the first chapters of the story.</p><span class="quiz-link">Start the quiz →</span></a>
+<a class="quiz-card" href="wonder-reading-quizzes.html?quiz=chapters-5-7"><small>Quiz 2 · Chapters 5–7</small><h4>Summer, Jack and Justin</h4><p>Answer questions about August’s friendships and school life.</p><span class="quiz-link">Start the quiz →</span></a>
+<a class="quiz-card" href="wonder-reading-quizzes.html?quiz=chapters-8-9"><small>Quiz 3 · Chapters 8–9</small><h4>Via and the school play</h4><p>Check what you understood about Via, Miranda and the play.</p><span class="quiz-link">Start the quiz →</span></a>
+<a class="quiz-card" href="wonder-reading-quizzes.html?quiz=chapters-10-11"><small>Quiz 4 · Chapters 10–11</small><h4>The school trip and the medal</h4><p>Review the events of the trip and the end-of-year award.</p><span class="quiz-link">Start the quiz →</span></a>
 </div>
 </section>
 </main>
